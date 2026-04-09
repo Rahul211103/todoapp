@@ -1,4 +1,4 @@
-const API = "http://localhost:8000";
+const API = "https://todoapp-backend-nl3u.onrender.com";
 
 loadTasks();
 
