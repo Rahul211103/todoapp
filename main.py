@@ -4,6 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
 from bson.objectid import ObjectId
+from datetime import date
 from database import tasks_collection
 
 app = FastAPI()
@@ -25,11 +26,14 @@ def task_to_dict(task):
     return {
         "id": str(task["_id"]),
         "title": task["title"],
-        "done": task["done"]
+        "done": task["done"],
+        "priority": task.get("priority", "medium"),
+        "createdDate": task.get("createdDate", str(date.today()))
     }
 
 class TaskCreate(BaseModel):
     title: str
+    priority: str = "medium"
 
 @app.get("/tasks")
 def get_tasks():
@@ -38,7 +42,12 @@ def get_tasks():
 
 @app.post("/tasks")
 def create_task(task: TaskCreate):
-    new_task = {"title": task.title, "done": False}
+    new_task = {
+        "title": task.title,
+        "done": False,
+        "priority": task.priority,
+        "createdDate": str(date.today())   # auto date — no manual input needed
+    }
     result = tasks_collection.insert_one(new_task)
     new_task["_id"] = result.inserted_id
     return task_to_dict(new_task)
@@ -58,5 +67,4 @@ def delete_task(task_id: str):
     tasks_collection.delete_one({"_id": ObjectId(task_id)})
     return {"message": "deleted"}
 
-
-#uvicorn main:app --reload   this is the command to run the pytohn script and then go to  app.js click on the link in 1st line
+# Run with: uvicorn main:app --reload

@@ -7,11 +7,51 @@
   </head>
   <body>
     <div class="container">
-      <h1>My To-Do List</h1>
+
+      <div class="header">
+        <h1>My To-Do List</h1>
+        <p id="today-date" class="today-label"></p>
+      </div>
+
+      <!-- Streak banner -->
+      <div class="streak-banner">
+        <span class="streak-fire">🔥</span>
+        <div class="streak-info">
+          <span class="streak-count" id="streak-count">0 day streak</span>
+          <span class="streak-sub">Keep completing tasks daily!</span>
+        </div>
+        <div class="streak-dots" id="streak-dots"></div>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="progress-wrap">
+        <div class="progress-header">
+          <span>Progress</span>
+          <span id="progress-label">0 / 0 done</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Add task -->
       <div class="add-task">
-        <input type="text" id="task-input" placeholder="Add a new task...">
+        <input type="text" id="task-input" placeholder="Add a new task…" onkeydown="if(event.key==='Enter')addTask()">
+        <select id="priority-sel">
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+          <option value="low">Low</option>
+        </select>
         <button onclick="addTask()">Add</button>
       </div>
+
+      <!-- Filters -->
+      <div class="filters">
+        <button class="filter-btn active" onclick="setFilter('all', this)">All</button>
+        <button class="filter-btn" onclick="setFilter('active', this)">Active</button>
+        <button class="filter-btn" onclick="setFilter('done', this)">Completed</button>
+      </div>
+
       <ul id="task-list"></ul>
     </div>
     <script src="/static/app.js"></script>
